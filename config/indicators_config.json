@@ -1,0 +1,90 @@
+{
+    "INDICATORS_TO_OPTIMIZE": [
+        {
+            "name": "RSI",
+            "signal_type": "indicator",
+            "thresholds": {"buy": 30, "sell": 70}
+        },
+        {
+            "name": "SMA",
+            "signal_type": "price",
+            "thresholds": {}
+        },
+        {
+            "name": "EMA",
+            "signal_type": "price",
+            "thresholds": {}
+        },
+        {
+            "name": "MACD",
+            "signal_type": "indicator",
+            "thresholds": {"buy": -1, "sell": 1}
+        },
+        {
+            "name": "BB_Middle",
+            "signal_type": "price",
+            "thresholds": {}
+        },
+        {
+            "name": "%K",
+            "signal_type": "indicator",
+            "thresholds": {"buy": 20, "sell": 80}
+        },
+        {
+            "name": "ATR",
+            "signal_type": "indicator",
+            "thresholds": {}
+        },
+        {
+            "name": "CCI",
+            "signal_type": "indicator",
+            "thresholds": {"buy": -100, "sell": 100}
+        }
+    ],
+    "INDICATOR_PARAMS": {
+        "RSI": {
+            "param_grid": {
+                "time_window": [10, 14, 20, 25, 30]
+            }
+        },
+        "SMA": {
+            "param_grid": {
+                "window": [10, 20, 30, 50, 100]
+            }
+        },
+        "EMA": {
+            "param_grid": {
+                "span": [10, 20, 30, 50, 100]
+            }
+        },
+        "MACD": {
+            "param_grid": {
+                "span_short": [8, 12, 16],
+                "span_long": [18, 26, 40],
+                "span_signal": [5, 9, 14]
+            }
+        },
+        "BB_Middle": {
+            "param_grid": {
+                "window": [10, 20, 30],
+                "num_std": [1, 2, 3]
+            }
+        },
+        "%K": {
+            "param_grid": {
+                "k_period": [10, 14, 20],
+                "d_period": [3, 5, 7]
+            }
+        },
+        "ATR": {
+            "param_grid": {
+                "period": [10, 14, 20]
+            }
+        },
+        "CCI": {
+            "param_grid": {
+                "period": [10, 14, 20]
+            }
+        }
+    }
+}

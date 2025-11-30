@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Evaluate Model</h1>
+
+<p>The model will be evaluated on the following metrics:</p>
+
+<ul>
+{% for metric in evaluation_metrics %}
+    <li>{{ metric }}</li>
+{% endfor %}
+</ul>
+
+<p>Additional steps (if any) specified in the evaluation pipeline phase:</p>
+
+<ul>
+{% for step in evaluation_steps %}
+    <li>{{ step.name }}
+        {% if step.params %}
+        <ul>
+            {% for key, val in step.params.items() %}
+            <li>{{ key }}: {{ val }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </li>
+{% endfor %}
+</ul>
+
+<form method="post" action="/evaluate_model">
+    <input type="submit" value="Run Evaluation">
+</form>
+{% endblock %}
+

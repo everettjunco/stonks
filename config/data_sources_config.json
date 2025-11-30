@@ -1,0 +1,34 @@
+{
+    "COMMODITIES": {
+        "WTI": "CL=F",
+        "Brent": "BZ=F",
+        "Natural_Gas": "NG=F"
+    },
+    "MACRO_SERIES": {
+        "Fed_Funds_Rate": "FEDFUNDS",
+        "Treasury_Yield_10Y": "DGS10",
+        "GDP": "GDP",
+        "CPI": "CPIAUCSL",
+        "Unemployment_Rate": "UNRATE"
+    },
+    "FUNDAMENTALS": {
+        "EPS": null,
+        "Revenue": null
+    },
+    "AVAILABLE_SERIES": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "WTI",
+        "Brent",
+        "Natural_Gas",
+        "Fed_Funds_Rate",
+        "Treasury_Yield_10Y",
+        "CPI",
+        "Unemployment_Rate",
+        "GDP"
+    ],
+    "STATIONARITY_TRANSFORM_TARGET": "Close"
+}

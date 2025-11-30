@@ -1,0 +1,8 @@
+{
+    "ENABLE_DATA_CACHING": true,
+    "DATA_CACHE_DIR": "./results/data_cache",
+    "CHECK_DATA_FRESHNESS": true,
+    "CACHE_EXPIRY_DAYS": 7,
+    "ENABLE_MODEL_CACHE": true,
+    "MODEL_CACHE_DIR": "./results/model_cache"
+}

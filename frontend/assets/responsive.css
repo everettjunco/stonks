@@ -1,0 +1,488 @@
+/*
+ * Responsive Design Styles
+ * 
+ * Mobile-first responsive design for all screen sizes
+ * Created for Sprint 15
+ */
+
+/* ========================================
+   Mobile Optimizations (< 576px)
+   ======================================== */
+
+@media (max-width: 575.98px) {
+    /* Hide verbose text on mobile */
+    .hide-mobile {
+        display: none !important;
+    }
+    
+    /* Make tables scrollable */
+    .table-responsive-mobile {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    /* Stack cards vertically */
+    .card-deck-mobile {
+        flex-direction: column;
+    }
+    
+    /* Reduce padding on mobile */
+    .container,
+    .container-fluid {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+    
+    /* Full width buttons on mobile */
+    .btn-mobile-full {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    /* Smaller font sizes */
+    h1 {
+        font-size: 1.75rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    h3 {
+        font-size: 1.25rem;
+    }
+    
+    /* Compact navbar */
+    .navbar {
+        padding: 0.5rem 1rem;
+    }
+    
+    /* Stack metric cards */
+    .metrics-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    /* Reduce chart heights on mobile */
+    .chart-container {
+        height: 250px !important;
+    }
+    
+    /* Touch-friendly form controls */
+    .form-control,
+    .form-select,
+    .btn {
+        min-height: 44px;
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+    
+    /* Modal adjustments */
+    .modal-dialog {
+        margin: 0.5rem;
+    }
+    
+    .modal-content {
+        border-radius: 0.5rem;
+    }
+}
+
+/* ========================================
+   Tablet Optimizations (576px - 991px)
+   ======================================== */
+
+@media (min-width: 576px) and (max-width: 991.98px) {
+    /* Two column layout for cards */
+    .card-grid-tablet {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* Metrics in 2 columns */
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+    
+    /* Moderate chart height */
+    .chart-container {
+        height: 350px;
+    }
+    
+    /* Compact sidebar */
+    .sidebar {
+        width: 200px;
+    }
+}
+
+/* ========================================
+   Desktop Optimizations (>= 992px)
+   ======================================== */
+
+@media (min-width: 992px) {
+    /* Full layout features */
+    .desktop-only {
+        display: block;
+    }
+    
+    /* 3-4 column grids */
+    .card-grid-desktop {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .metrics-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    /* Sidebar */
+    .sidebar {
+        width: 250px;
+        position: sticky;
+        top: 60px;
+    }
+}
+
+/* ========================================
+   Collapsible Sidebar
+   ======================================== */
+
+.sidebar-toggle {
+    display: none;
+}
+
+@media (max-width: 991.98px) {
+    .sidebar-toggle {
+        display: block;
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        z-index: 1000;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    .sidebar {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        height: 100vh;
+        z-index: 999;
+        background: white;
+        transition: left 0.3s ease;
+        box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .sidebar.open {
+        left: 0;
+    }
+    
+    .sidebar-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 998;
+        display: none;
+    }
+    
+    .sidebar-overlay.show {
+        display: block;
+    }
+}
+
+/* ========================================
+   Responsive Typography
+   ======================================== */
+
+/* Fluid typography */
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 576px) {
+    html {
+        font-size: 15px;
+    }
+}
+
+@media (min-width: 992px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+/* Responsive headings */
+.display-1 {
+    font-size: calc(1.5rem + 3vw);
+}
+
+.display-2 {
+    font-size: calc(1.4rem + 2.5vw);
+}
+
+/* ========================================
+   Responsive Tables
+   ======================================== */
+
+.table-responsive-stack {
+    display: block;
+    width: 100%;
+}
+
+@media (max-width: 767.98px) {
+    .table-responsive-stack thead {
+        display: none;
+    }
+    
+    .table-responsive-stack tbody,
+    .table-responsive-stack tr,
+    .table-responsive-stack td {
+        display: block;
+        width: 100%;
+    }
+    
+    .table-responsive-stack tr {
+        margin-bottom: 1rem;
+        border: 1px solid #dee2e6;
+        border-radius: 0.25rem;
+        padding: 0.5rem;
+    }
+    
+    .table-responsive-stack td {
+        text-align: left;
+        padding: 0.5rem;
+        position: relative;
+        padding-left: 50%;
+    }
+    
+    .table-responsive-stack td:before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0.5rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 0.875rem;
+    }
+}
+
+/* ========================================
+   Responsive Charts
+   ======================================== */
+
+.chart-responsive {
+    width: 100%;
+    height: auto;
+    min-height: 250px;
+}
+
+@media (min-width: 576px) {
+    .chart-responsive {
+        min-height: 350px;
+    }
+}
+
+@media (min-width: 992px) {
+    .chart-responsive {
+        min-height: 450px;
+    }
+}
+
+/* ========================================
+   Responsive Forms
+   ======================================== */
+
+@media (max-width: 767.98px) {
+    /* Stack form groups */
+    .form-row {
+        flex-direction: column;
+    }
+    
+    .form-inline {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .form-inline .form-control,
+    .form-inline .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* ========================================
+   Responsive Navigation
+   ======================================== */
+
+.nav-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 767.98px) {
+    .nav-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+    
+    .nav-tabs .nav-link {
+        white-space: nowrap;
+    }
+}
+
+/* ========================================
+   Responsive Spacing
+   ======================================== */
+
+/* Reduce spacing on mobile */
+@media (max-width: 575.98px) {
+    .py-5 {
+        padding-top: 2rem !important;
+        padding-bottom: 2rem !important;
+    }
+    
+    .my-5 {
+        margin-top: 2rem !important;
+        margin-bottom: 2rem !important;
+    }
+    
+    .py-4 {
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.5rem !important;
+    }
+}
+
+/* ========================================
+   Touch Optimizations
+   ======================================== */
+
+/* Larger touch targets */
+@media (hover: none) and (pointer: coarse) {
+    .btn,
+    .nav-link,
+    .dropdown-item,
+    a {
+        min-height: 44px;
+        min-width: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Disable hover effects on touch devices */
+    .hover-effect {
+        pointer-events: auto;
+    }
+    
+    .hover-effect:hover {
+        transform: none;
+    }
+}
+
+/* ========================================
+   Responsive Grids
+   ======================================== */
+
+.responsive-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 576px) {
+    .responsive-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 992px) {
+    .responsive-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1200px) {
+    .responsive-grid-xl {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+
+/* Responsive text alignment */
+.text-mobile-center {
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .text-mobile-center {
+        text-align: inherit;
+    }
+}
+
+/* Responsive visibility */
+.mobile-only {
+    display: block;
+}
+
+.tablet-only,
+.desktop-only {
+    display: none;
+}
+
+@media (min-width: 576px) and (max-width: 991.98px) {
+    .mobile-only {
+        display: none;
+    }
+    
+    .tablet-only {
+        display: block;
+    }
+}
+
+@media (min-width: 992px) {
+    .mobile-only,
+    .tablet-only {
+        display: none;
+    }
+    
+    .desktop-only {
+        display: block;
+    }
+}
+
+/* ========================================
+   Print Styles
+   ======================================== */
+
+@media print {
+    /* Hide navigation */
+    .navbar,
+    .sidebar,
+    .sidebar-toggle,
+    .btn,
+    .toast,
+    .alert-dismissible .btn-close {
+        display: none !important;
+    }
+    
+    /* Optimize for print */
+    body {
+        font-size: 12pt;
+        color: black;
+        background: white;
+    }
+    
+    .card {
+        border: 1px solid #ddd;
+        page-break-inside: avoid;
+    }
+    
+    /* Show URLs */
+    a[href]:after {
+        content: " (" attr(href) ")";
+        font-size: 0.8em;
+    }
+}
+

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Train Model</h1>
+
+<p>You have selected the model type: <strong>{{ selected_model_type }}</strong></p>
+
+<p>The following model pipeline steps will be applied to the final features:</p>
+
+<ul>
+{% for step in model_pipeline_steps %}
+    <li>{{ step.name }}
+        {% if step.params %}
+        <ul>
+            {% for key, val in step.params.items() %}
+            <li>{{ key }}: {{ val }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </li>
+{% endfor %}
+</ul>
+
+<form method="post" action="/train_model">
+    <input type="submit" value="Start Training">
+</form>
+{% endblock %}
+

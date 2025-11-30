@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Final Summary of Pipeline Configuration and Steps</h1>
+
+<h2>General Configuration</h2>
+<ul>
+    <li>Ticker: {{ config.app.TICKER }}</li>
+    <li>Model Type: {% if config.user_overrides and config.user_overrides.selected_model %}
+        {{ config.user_overrides.selected_model }}
+        {% else %}
+        {{ config.models.DEFAULT_MODEL }}
+        {% endif %}
+    </li>
+    <li>Start Date: {{ config.app.START_DATE }}</li>
+    <li>End Date: {{ config.app.END_DATE }}</li>
+    <li>Look Back: {{ config.app.LOOK_BACK }}</li>
+    <li>Future Steps: {{ config.app.FUTURE_STEPS }}</li>
+    <li>Scaling: {{ "Enabled" if config.app.ENABLE_SCALING else "Disabled" }}</li>
+    <li>Stationarity Transformation: {{ "Enabled" if config.app.APPLY_STATIONARITY_TRANSFORMATION else "Disabled" }}</li>
+</ul>
+
+<h2>Preprocessing Steps</h2>
+{% if preprocessing_steps %}
+<ul>
+{% for step in preprocessing_steps %}
+    <li><strong>{{ step.name }}</strong>
+        {% if step.params %}
+        <ul>
+            {% for key, val in step.params.items() %}
+            <li>{{ key }}: {{ val }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </li>
+{% endfor %}
+</ul>
+{% else %}
+<p>No preprocessing steps applied.</p>
+{% endif %}
+
+<h2>Feature Engineering Steps</h2>
+{% if feature_pipeline_steps %}
+<ul>
+{% for step in feature_pipeline_steps %}
+    <li><strong>{{ step.name }}</strong>
+        {% if step.params %}
+        <ul>
+            {% for key, val in step.params.items() %}
+            <li>{{ key }}: {{ val }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </li>
+{% endfor %}
+</ul>
+{% else %}
+<p>No feature engineering steps applied.</p>
+{% endif %}
+
+<h2>Model Pipeline Steps</h2>
+{% if model_pipeline_steps %}
+<ul>
+{% for step in model_pipeline_steps %}
+    <li><strong>{{ step.name }}</strong>
+        {% if step.params %}
+        <ul>
+            {% for key, val in step.params.items() %}
+            <li>{{ key }}: {{ val }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </li>
+{% endfor %}
+</ul>
+{% else %}
+<p>No model pipeline steps applied.</p>
+{% endif %}
+
+<h2>Metrics & Results</h2>
+{% if final_metrics %}
+<p>Metrics computed:</p>
+<table border="1" cellpadding="5">
+    <tr>
+        {% for col in final_columns %}
+        <th>{{ col }}</th>
+        {% endfor %}
+    </tr>
+    {% for row in final_metrics %}
+    <tr>
+        {% for col in final_columns %}
+        <td>{{ row[col] }}</td>
+        {% endfor %}
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No final metrics file found or metrics not computed.</p>
+{% endif %}
+
+<p><a href="/plot">View the Plot</a></p>
+{% endblock %}
+

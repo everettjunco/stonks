@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Model Predictions and Actual Values</h1>
+
+<!-- Display summary data if available -->
+{% if summary_data %}
+<h2>Summary</h2>
+<ul>
+    <li>Ticker: {{ summary_data.Ticker }}</li>
+    <li>Model Type: {{ summary_data.Model_Type }}</li>
+    <li>Start Date: {{ summary_data.Start_Date }}</li>
+    <li>End Date: {{ summary_data.End_Date }}</li>
+    <li>Look Back: {{ summary_data.Look_Back }}</li>
+    <li>Future Steps: {{ summary_data.Future_Steps }}</li>
+</ul>
+{% endif %}
+
+<!-- Display final metrics if available -->
+{% if final_metrics %}
+<h2>Metrics</h2>
+<table border="1" cellpadding="5">
+    <tr>
+        {% for col in final_columns %}
+        <th>{{ col }}</th>
+        {% endfor %}
+    </tr>
+    {% for row in final_metrics %}
+    <tr>
+        {% for col in final_columns %}
+        <td>{{ row[col] }}</td>
+        {% endfor %}
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+
+<h2>Visualize Predictions</h2>
+<p>Select a date range (optional):</p>
+<form id="plotForm" onsubmit="return updatePlot();">
+    <label for="start_date">Start Date:</label>
+    <input type="date" id="start_date">
+    <label for="end_date">End Date:</label>
+    <input type="date" id="end_date">
+    <input type="submit" value="Update Plot">
+</form>
+
+<canvas id="predictionChart" width="800" height="400"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    let chart;
+
+    async function fetchData(start=null, end=null) {
+        let url = "/plot_data";
+        let params = [];
+        if (start) params.push(`start=${start}`);
+        if (end) params.push(`end=${end}`);
+        if (params.length > 0) url += "?" + params.join("&");
+        
+        const response = await fetch(url);
+        if (!response.ok) {
+            console.error("Error fetching plot data:", response.statusText);
+            return null;
+        }
+        return await response.json();
+    }
+
+    function createChart(dates, actual, predicted) {
+        const ctx = document.getElementById('predictionChart').getContext('2d');
+        if (chart) {
+            chart.destroy();
+        }
+        chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: dates,
+                datasets: [
+                    {
+                        label: 'Actual',
+                        data: actual,
+                        borderColor: 'blue',
+                        fill: false,
+                        tension: 0.1
+                    },
+                    {
+                        label: 'Predicted',
+                        data: predicted,
+                        borderColor: 'red',
+                        fill: false,
+                        tension: 0.1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    x: {
+                        type: 'category',
+                        title: {
+                            display: true,
+                            text: 'Date'
+                        }
+                    },
+                    y: {
+                        type: 'linear',
+                        title: {
+                            display: true,
+                            text: 'Value'
+                        }
+                    }
+                },
+                interaction: {
+                    mode: 'nearest',
+                    intersect: false
+                }
+            }
+        });
+    }
+
+    async function loadPlot() {
+        const data = await fetchData();
+        if (data) {
+            createChart(data.dates, data.actual, data.predicted);
+        }
+    }
+
+    function updatePlot() {
+        const start = document.getElementById('start_date').value;
+        const end = document.getElementById('end_date').value;
+        fetchData(start, end).then(data => {
+            if (data) {
+                createChart(data.dates, data.actual, data.predicted);
+            }
+        });
+        return false; // prevent form submission/reload
+    }
+
+    loadPlot();
+</script>
+{% endblock %}
+

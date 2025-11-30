@@ -1,0 +1,81 @@
+# Multi-stage Dockerfile for Stonks Backend (FastAPI)
+# Stage 1: Base image with dependencies
+FROM python:3.13-slim as base
+
+# Set environment variables
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc \
+    g++ \
+    libpq-dev \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create non-root user
+RUN useradd -m -u 1000 stonks && \
+    mkdir -p /app /app/results /app/data && \
+    chown -R stonks:stonks /app
+
+WORKDIR /app
+
+# Stage 2: Dependencies installation
+FROM base as dependencies
+
+# Copy requirements
+COPY requirements.txt .
+
+# Install Python dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Stage 3: Production image
+FROM base as production
+
+# Copy installed packages from dependencies stage
+COPY --from=dependencies /usr/local/lib/python3.13/site-packages /usr/local/lib/python3.13/site-packages
+COPY --from=dependencies /usr/local/bin /usr/local/bin
+
+# Copy application code
+COPY --chown=stonks:stonks . .
+
+# Create necessary directories with proper permissions
+RUN mkdir -p results/data_cache logs && \
+    chown -R stonks:stonks results logs
+
+# Switch to non-root user
+USER stonks
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
+    CMD curl -f http://localhost:8000/health || exit 1
+
+# Expose port
+EXPOSE 8000
+
+# Default command (can be overridden)
+CMD ["uvicorn", "server:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "4"]
+
+# Stage 4: Development image (with dev tools)
+FROM dependencies as development
+
+# Install development dependencies
+RUN pip install --no-cache-dir \
+    pytest \
+    pytest-cov \
+    pytest-asyncio \
+    black \
+    flake8 \
+    ipython
+
+# Copy application code
+COPY --chown=stonks:stonks . .
+
+USER stonks
+
+# Development server with auto-reload
+CMD ["uvicorn", "server:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+

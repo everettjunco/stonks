@@ -1,0 +1,29 @@
+{
+    "AVAILABLE_MODELS": [
+        {
+            "name": "lstm",
+            "class_path": "modeling.models.lstm_model.LSTMModel",
+            "default_hyperparams": {
+                "epochs": 20,
+                "batch_size": 32,
+                "units": 100
+            }
+        },
+        {
+            "name": "rf",
+            "class_path": "modeling.models.random_forest_model.RandomForestModel",
+            "default_hyperparams": {
+                "n_estimators": 100,
+                "random_state": 42
+            }
+        },
+        {
+            "name": "arima",
+            "class_path": "modeling.models.arima_model.ARIMAModel",
+            "default_hyperparams": {
+                "order": [1, 1, 1]
+            }
+        }
+    ],
+    "DEFAULT_MODEL": "lstm"
+}

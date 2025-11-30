@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Preprocessing Steps</h1>
+
+<p>The following preprocessing steps will be applied to the loaded data:</p>
+
+<ul>
+{% for step in preprocessing_steps %}
+    <li>{{ step.name }}
+        {% if step.params %}
+        <ul>
+            {% for key, val in step.params.items() %}
+            <li>{{ key }}: {{ val }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </li>
+{% endfor %}
+</ul>
+
+<form method="post" action="/run_preprocessing">
+    <input type="submit" value="Run Preprocessing">
+</form>
+{% endblock %}
+
