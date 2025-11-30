@@ -29,7 +29,7 @@ sudo usermod -aG docker ubuntu
 # Clone repository
 echo "Cloning repository..."
 cd ~
-git clone https://github.com/YOUR_ORG/stonks.git || (cd stonks && git pull)
+git clone https://github.com/everettjunco/stonks.git || (cd stonks && git pull)
 cd stonks
 
 # Configure environment

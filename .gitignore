@@ -1,2 +1,250 @@
-# Created by venv; see https://docs.python.org/3/library/venv.html
-#*
+# Python Virtual Environment
+# ============================================================================
+# Virtual environment directories
+venv/
+env/
+ENV/
+.venv/
+.env/
+virtualenv/
+
+# Virtual environment files
+pyvenv.cfg
+pip-selfcheck.json
+
+# Virtual environment binaries and libraries
+bin/
+lib/
+lib64/
+include/
+share/
+local/
+
+# Python compiled files
+# ============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Distribution / packaging
+# ============================================================================
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+# ============================================================================
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+.ruff_cache/
+
+# Translations
+# ============================================================================
+*.mo
+*.pot
+
+# Django stuff (if applicable)
+# ============================================================================
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff (if applicable)
+# ============================================================================
+instance/
+.webassets-cache
+
+# Scrapy stuff (if applicable)
+# ============================================================================
+.scrapy
+
+# Sphinx documentation
+# ============================================================================
+docs/_build/
+
+# PyBuilder
+# ============================================================================
+target/
+
+# Jupyter Notebook
+# ============================================================================
+.ipynb_checkpoints
+*.ipynb
+
+# IPython
+# ============================================================================
+profile_default/
+ipython_config.py
+
+# pyenv
+# ============================================================================
+.python-version
+
+# pipenv
+# ============================================================================
+Pipfile.lock
+
+# poetry
+# ============================================================================
+poetry.lock
+
+# Celery
+# ============================================================================
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+# ============================================================================
+*.sage.py
+
+# Environment variables
+# ============================================================================
+.env
+.env.local
+.env.*.local
+.venv
+.flaskenv
+
+# Spyder project settings
+# ============================================================================
+.spyderproject
+.spyproject
+
+# Rope project settings
+# ============================================================================
+.ropeproject
+
+# mkdocs documentation
+# ============================================================================
+/site
+
+# mypy
+# ============================================================================
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+# ============================================================================
+.pyre/
+
+# pytype static type analyzer
+# ============================================================================
+.pytype/
+
+# IDEs and Editors
+# ============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.code-workspace
+
+# Project-specific
+# ============================================================================
+# Data and results
+results/
+data/cache/
+*.csv
+*.h5
+*.hdf5
+*.feather
+*.parquet
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+*.backup
+
+# Database
+*.db
+*.sqlite
+
+# Docker
+.dockerignore.bak
+
+# OS-specific
+# ============================================================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.directory
+.Trash-*
+
+# AI/ML specific
+# ============================================================================
+# Model files (large)
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.hdf5
+
+# TensorBoard
+runs/
+tensorboard/
+
+# Weights & Biases
+wandb/
+
+# MLflow
+mlruns/
+
+# Miscellaneous
+# ============================================================================
+*.bak
+*.swp
+*.swo
+*~
+.~*
+*.orig
